@@ -35,7 +35,7 @@ PHP · MySQL (mysqli) · HTML5 · CSS3 · vanilla JavaScript
 ├── login.php          # Login form
 ├── signUp.php         # Registration form
 ├── dashboard.php      # Protected page
-├── logOut.php         # Destroys the session
+├── logout.php         # Destroys the session
 ├── styles.css         # Styles
 ├── script.js          # Show/hide password toggle
 ├── assets/
@@ -82,14 +82,11 @@ cd login
 1. **Sign-up**: `signUp.php` posts to `api/apiSignUp.php`, which validates the input, hashes the password and inserts the user into `logData`.
 2. **Login**: `login.php` posts to `api/apiLogIn.php`, which fetches the user by email and verifies the password. On success it stores the email in `$_SESSION['email']`.
 3. **Dashboard**: `dashboard.php` checks the session and shows the logged-in email.
-4. **Logout**: `logOut.php` clears and destroys the session.
+4. **Logout**: `logout.php` clears and destroys the session.
 
 ### Notes and known issues
 
-- **File name case**: the code redirects to `logIn.php`, `login.php`, `logout.php` and `logOut.php` inconsistently. On Linux (case-sensitive) this breaks the links. Pick one name for each file and use it everywhere (for example `login.php` and `logout.php`).
 - **Credentials in code**: the database user and password are hardcoded. For anything beyond local practice, move them to a config file or environment variables outside the web root, and do not use the MySQL `root` user.
-- **Password sanitization at login**: `apiLogIn.php` runs `htmlspecialchars(strip_tags())` on the password. This can alter passwords containing `<`, `>`, `&` or quotes and stop them from matching. Use `trim()` only, as `apiSignUp.php` does.
-- **Duplicate emails**: sign-up reports a generic database error if the email already exists. Handle it with a friendlier message.
 - **Error output**: `htmlspecialchars` is applied to inputs before storing; it is better to store raw values and escape on output.
 - The test credentials shown on the pages (`email@gmail.com` / `12345678`) work only after registering that account.
 - **Forgot password**: the login page links to `passwordForget.php`, which does not exist yet.
@@ -131,7 +128,7 @@ PHP · MySQL (mysqli) · HTML5 · CSS3 · JavaScript puro
 ├── login.php          # Form di login
 ├── signUp.php         # Form di registrazione
 ├── dashboard.php      # Pagina protetta
-├── logOut.php         # Distrugge la sessione
+├── logout.php         # Distrugge la sessione
 ├── styles.css         # Stili
 ├── script.js          # Mostra/nascondi password
 ├── assets/
@@ -178,14 +175,11 @@ cd login
 1. **Registrazione**: `signUp.php` invia i dati a `api/apiSignUp.php`, che valida l'input, calcola l'hash della password e inserisce l'utente in `logData`.
 2. **Login**: `login.php` invia i dati a `api/apiLogIn.php`, che cerca l'utente per email e verifica la password. Se corretta, salva l'email in `$_SESSION['email']`.
 3. **Dashboard**: `dashboard.php` controlla la sessione e mostra l'email dell'utente.
-4. **Logout**: `logOut.php` svuota e distrugge la sessione.
+4. **Logout**: `logout.php` svuota e distrugge la sessione.
 
 ### Note e problemi noti
 
-- **Maiuscole nei nomi dei file**: il codice reindirizza a `logIn.php`, `login.php`, `logout.php` e `logOut.php` in modo incoerente. Su Linux (case-sensitive) i link non funzionano. Scegli un solo nome per file e usalo ovunque (ad esempio `login.php` e `logout.php`).
 - **Credenziali nel codice**: utente e password del database sono scritti nel codice. Per usi diversi dall'esercitazione in locale, spostali in un file di configurazione o in variabili d'ambiente fuori dalla web root, e non usare l'utente `root` di MySQL.
-- **Sanificazione della password nel login**: `apiLogIn.php` applica `htmlspecialchars(strip_tags())` alla password. Questo può alterare password con `<`, `>`, `&` o apici e farle non corrispondere. Usa solo `trim()`, come in `apiSignUp.php`.
-- **Email duplicate**: se l'email esiste già, la registrazione mostra un errore generico del database. Conviene gestirlo con un messaggio più chiaro.
 - **Escape dei dati**: `htmlspecialchars` viene applicato all'input prima del salvataggio; è meglio salvare il valore originale e fare l'escape in output.
 - Le credenziali di test mostrate nelle pagine (`email@gmail.com` / `12345678`) funzionano solo dopo aver registrato quell'account.
 - **Password dimenticata**: la pagina di login rimanda a `passwordForget.php`, che non esiste ancora.

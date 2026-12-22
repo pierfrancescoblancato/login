@@ -6,13 +6,13 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     function redirectToLogInWithError($errorMessage)
     {
         $_SESSION['messageError'] = $errorMessage;
-        header('Location: ../logIn.php'); 
+        header('Location: ../login.php'); 
         exit;
     }
 
     // 1. Sanificazione input
     $email = htmlspecialchars(strip_tags(trim($_POST['email'] ?? '')));
-    $password = htmlspecialchars(strip_tags(trim($_POST['password'] ?? '')));
+    $password = trim($_POST['password'] ?? '');
 
     if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         redirectToLogInWithError("Invalid email format.");

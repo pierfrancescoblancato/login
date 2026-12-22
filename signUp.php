@@ -36,7 +36,7 @@ session_start();
         </div>
 
         <div class="other">
-            <a class="login" href="logIn.php">have you an account?</a><br>
+            <a class="login" href="login.php">have you an account?</a><br>
         </div>
 
         <div class="submitDiv">

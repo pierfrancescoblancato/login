@@ -40,6 +40,9 @@ session_start();
         header('Location: ../login.php');
         exit();
     } else {
+        if ($stmt->errno === 1062) {
+            redirectToSignupWithError("This email is already registered.");
+        }
         redirectToSignupWithError("Registration failed: " . $stmt->error);
     }
 
